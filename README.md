@@ -64,7 +64,7 @@ tutorial in `system.file("tutorials/workflow.md", package = "DataCertR")`.
 
 ## Evidence and limitations
 
-See [VALIDATION.md](VALIDATION.md). The earlier internal restricted-scope
+See [VALIDATION.md](https://github.com/cmartinezmatamala/DataCertR/blob/2790a52a321a442ea5f3de6e9e75072de816fabb/VALIDATION.md). The earlier internal restricted-scope
 empirical assessment and task-level comparison do not establish universal
 validity or superiority. No external accreditation is claimed. Weights,
 dictionary mappings and document provenance must be justified by the analyst.
