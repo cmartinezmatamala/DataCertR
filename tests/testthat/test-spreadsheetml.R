@@ -1,0 +1,13 @@
+testthat::test_that("SpreadsheetML preserves sparse lexical values", {
+  testthat::skip_if_not_installed("xml2"); testthat::skip_if_not_installed("digest")
+  p <- tempfile(fileext=".xls"); on.exit(unlink(p))
+  writeLines(c("", "<?xml version=\"1.0\"?>", "<Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\" xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\"><Worksheet ss:Name=\"A\"><Table ss:ExpandedRowCount=\"3\" ss:ExpandedColumnCount=\"4\"><Row><Cell><Data ss:Type=\"String\">001</Data></Cell><Cell ss:Index=\"3\"><Data ss:Type=\"Number\">2.50</Data></Cell></Row><Row ss:Index=\"3\"><Cell ss:MergeAcross=\"1\"><Data ss:Type=\"String\">x</Data></Cell><Cell><Data ss:Type=\"String\"></Data></Cell></Row></Table></Worksheet></Workbook>" ),p)
+  x <- DataCertR:::dc_import_source(p)
+  testthat::expect_identical(dim(x$data),c(3L,4L))
+  testthat::expect_identical(x$data[1,1],"001")
+  testthat::expect_identical(x$data[1,3],"2.50")
+  testthat::expect_true(is.na(x$data[2,1]))
+  testthat::expect_identical(x$data[3,3],"")
+  testthat::expect_true(x$spreadsheetml$normalized)
+  testthat::expect_identical(x$spreadsheetml$types[1,3],"Number")
+})

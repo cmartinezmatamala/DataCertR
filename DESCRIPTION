@@ -1,0 +1,18 @@
+Package: DataCertR
+Type: Package
+Title: Secondary Data Harmonization and Computational Certification
+Version: 0.1.0
+Authors@R: person("Carlos", "Martinez Matamala", email =
+        "c.martinez.matamala@gmail.com", role = c("aut", "cre"))
+Description: Provides tools for documented preparation, harmonization,
+        linkage, auditing and internal computational assessment of
+        secondary research data. Supports data profiling, longitudinal
+        and spatial key checks, survey design operations,
+        methodological indicators, integrity records and report export.
+        The assessment protocol is experimental and does not provide
+        external accreditation.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Suggests: testthat, readxl, haven, jsonlite, xml2, arrow, sf, survey
+Imports: digest, stats

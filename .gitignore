@@ -1,0 +1,12 @@
+# R local state
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rcheck/
+*.tar.gz
+renv/library/
+# Never commit external sources or audit backups
+04_Datos_Validacion/
+06_Auditorias/
+08_Respaldos/

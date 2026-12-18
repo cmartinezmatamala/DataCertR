@@ -1,0 +1,5 @@
+testthat::test_that("Directed trace checks", {
+ e<-asNamespace("DataCertR")
+(function(){ p<-tempfile(); dir.create(p); on.exit(unlink(p,recursive=TRUE)); f<-file.path(p,'a'); writeLines('a',f); m<-e$dc_trace_manifest(p); expect_equal(nrow(m),1); writeLines('b',f); expect_identical(e$dc_trace_diff(m,e$dc_trace_manifest(p))$changed,'a'); t<-e$dc_trace_add(e$dc_trace_new(),'change',1,2); expect_true(e$dc_trace_verify(t)); t$events[[1]]$output<-'bad'; expect_false(e$dc_trace_verify(t)); expect_error(e$dc_trace_add(t,'bad',1,2)); env<-e$dc_trace_environment('stats'); expect_false(is.na(env$packages[[1]])); cp<-file.path(p,'checkpoint'); r<-e$dc_trace_checkpoint(1:3,cp); expect_identical(e$dc_trace_restore(cp,r),1:3); expect_error(e$dc_trace_checkpoint(1,cp)); r$object_hash<-'bad'; expect_error(e$dc_trace_restore(cp,r),'Object hash mismatch'); b<-e$dc_trace_bundle(e$dc_trace_new(),list(e$dc_trace_source(f,'a','fixture')),data.frame(from='a',to='b'),env); expect_true(e$dc_trace_bundle_verify(b)) })()
+
+})

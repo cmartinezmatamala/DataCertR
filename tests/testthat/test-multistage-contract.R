@@ -1,0 +1,15 @@
+testthat::test_that("multistage explicit strata and variance contract", {
+ testthat::skip_if_not_installed("survey")
+ x <- data.frame(p=rep(1:4,each=4),s=1:16,w=4,y=1:16,h1=rep(1:2,each=8),h2=rep(rep(1:2,each=2),4),f1=4,f2=4)
+ f <- DataCertR:::dc_survey_multistage
+ d <- f(x,"w",c("p","s"),strata=c("h1","h2"),fpc=c("f1","f2"),nest=TRUE)
+ r <- survey::svydesign(ids=~p+s,strata=~h1+h2,weights=~w,fpc=~f1+f2,data=x,nest=TRUE)
+ testthat::expect_equal(vcov(survey::svymean(~y,d)),vcov(survey::svymean(~y,r)))
+ testthat::expect_equal(coef(survey::svymean(~y,d)),coef(survey::svymean(~y,r)))
+ d0 <- f(x,"w",c("p","s")); r0 <- survey::svydesign(ids=~p+s,weights=~w,data=x)
+ testthat::expect_equal(vcov(survey::svymean(~y,d0)),vcov(survey::svymean(~y,r0)))
+ testthat::expect_error(f(x,"w",c("p","s"),strata="h1"),"strata")
+ testthat::expect_error(f(x,"w",c("p","s"),fpc="f1"),"FPC")
+ x$f1 <- 0; testthat::expect_error(f(x,"w",c("p","s"),fpc=c("f1","f2")),"FPC")
+ names(x)[names(x)=="p"] <- "p + y"; testthat::expect_error(f(x,"w",c("p + y","s")),"syntactic")
+})

@@ -1,0 +1,3 @@
+
+dc_cert_level <- function(x,w) { d<-dc_cert_decision(x); ww<-tryCatch(dc_cert_weight(x,w),error=function(e)NULL); if(d=='INVALID'||is.null(ww))return(list(decision='INVALID',level='L0',reason='INVALID_INPUT',score=NA_real_)); s<-dc_ind_metrics(dc_ind_mass(x,ww))[['I07']]; result<-function(l,r)list(decision=d,level=l,reason=r,score=s); if(d!='ELIGIBLE')return(result('L0',d)); if(is.na(s))return(result('L0','UNDEFINED_LOWER')); if(any(x$state=='UNDETERMINED'))return(result('L0','UNRESOLVED_APPLICABILITY')); if(all(x$state%in%c('PASS','NOT_APPLICABLE')))return(result('L4','ALL_APPLICABLE_PASS')); result(dc_cert_threshold(s),'EXPERIMENTAL_THRESHOLD') }
+

@@ -1,0 +1,28 @@
+testthat::test_that("Mathematical edge cases and decision invariants", {
+ e <- asNamespace("DataCertR"); d <- e$dc_ind_catalog(); x <- data.frame(id=d$id,state='PASS'); w <- e$dc_ind_weights()
+ testthat::expect_error(e$dc_ind_input(rbind(x,x)))
+ testthat::expect_error(e$dc_ind_mass(x,rep(0,nrow(x))))
+ testthat::expect_error(e$dc_ind_weights('invalid'))
+ testthat::expect_error(e$dc_ind_weights('M04',c(a=1)))
+ testthat::expect_error(e$dc_ind_weights('M04',setNames(rep(0,nrow(x)),x$id)))
+ testthat::expect_error(e$dc_ind_dimensions(x[-1,],w))
+ testthat::expect_error(e$dc_ind_sensitivity(x[-1,]))
+ v <- setNames(as.numeric(d$dimension==d$dimension[1]),d$id)
+ testthat::expect_true(anyNA(e$dc_ind_dimensions(x,v)$I07))
+ y <- x; y$state <- 'NOT_APPLICABLE'; testthat::expect_true(all(is.na(e$dc_ind_sensitivity(y)$span)))
+ testthat::expect_identical(e$dc_cert_decision(x[-1,]),'INVALID')
+ testthat::expect_identical(e$dc_cert_level(x,w*0)$reason,'INVALID_INPUT')
+ testthat::expect_identical(e$dc_cert_threshold(Inf),'L0')
+ testthat::expect_identical(e$dc_cert_threshold(.59),'L0')
+ testthat::expect_identical(e$dc_cert_threshold(.6),'L1')
+ testthat::expect_identical(e$dc_cert_threshold(.75),'L2')
+ testthat::expect_identical(e$dc_cert_threshold(.9),'L3')
+ testthat::expect_identical(e$dc_cert_level(x,w)$level,'L4')
+ y <- x; y$state[!d$critical] <- 'UNDETERMINED'; testthat::expect_identical(e$dc_cert_level(y,w)$reason,'UNRESOLVED_APPLICABILITY')
+ for(s in c('FAIL','UNKNOWN','NOT_RUN','NOT_APPLICABLE','UNDETERMINED')) {
+ y <- x; y$state[which(d$critical)[1]] <- s
+ testthat::expect_identical(e$dc_cert_level(y,w)$level,'L0')
+ }
+ testthat::expect_false(e$dc_cert_verify(list()))
+ testthat::expect_error(e$dc_ind_from_audit(list()))
+})
