@@ -16,6 +16,15 @@ are unchanged from the internally evaluated 0.0.1 source.
 - Survey design specification, estimation and design-adjustment wrappers using the survey package.
 - Audit rules, methodological indicators, experimental certification levels, traceability and report export.
 
+## Installation from GitHub (development snapshot)
+
+```r
+install.packages("remotes")
+remotes::install_github("cmartinezmatamala/DataCertR")
+```
+
+The package is not yet available from CRAN. The first submission is in preparation.
+
 ## Installation from a local source tree
 
 Run in R from the parent directory of the DataCertR package:
