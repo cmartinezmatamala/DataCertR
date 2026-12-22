@@ -75,3 +75,9 @@ against trusted references; they do not establish semantic accuracy or authorshi
 
 Use `citation("DataCertR")` for the source-package citation. MIT license.
 No remote release, DOI or CRAN acceptance is implied.
+
+<!-- CMM-SWH-v0.1.0 -->
+## Software Heritage
+[![Software Heritage](https://archive.softwareheritage.org/badge/swh:1:rev:aab229cd480701cc3b4b81b0902e8af847c5d410/)](https://archive.softwareheritage.org/swh:1:rev:aab229cd480701cc3b4b81b0902e8af847c5d410)
+Preserved source revision: version 0.1.0.
+<!-- /CMM-SWH-v0.1.0 -->
